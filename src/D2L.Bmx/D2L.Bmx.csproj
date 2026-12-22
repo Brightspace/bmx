@@ -20,7 +20,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AWSSDK.SecurityToken" Version="3.7.400.37" />
+    <PackageReference Include="AWSSDK.SecurityToken" Version="4.1.100.1" />
     <PackageReference Include="HtmlAgilityPack" Version="1.11.68" />
     <PackageReference Include="ini-parser-netstandard" Version="2.5.2" />
     <PackageReference Include="PuppeteerSharp" Version="20.2.2" />

@@ -2,6 +2,7 @@ using System.CommandLine;
 using System.CommandLine.Builder;
 using System.CommandLine.Invocation;
 using System.CommandLine.Parsing;
+using Amazon;
 using Amazon.Runtime;
 using Amazon.SecurityToken;
 using D2L.Bmx;
@@ -153,7 +154,7 @@ printCommand.SetHandler( ( InvocationContext context ) => {
 			messageWriter,
 			config ),
 		new AwsCredsCreator(
-			new AwsClient( new AmazonSecurityTokenServiceClient( new AnonymousAWSCredentials() ) ),
+			new AwsClient( new AmazonSecurityTokenServiceClient( new AnonymousAWSCredentials(), RegionEndpoint.USEast1 ) ),
 			consolePrompter,
 			messageWriter,
 			new AwsCredsCache(),
@@ -210,7 +211,7 @@ writeCommand.SetHandler( ( InvocationContext context ) => {
 			messageWriter,
 			config ),
 		new AwsCredsCreator(
-			new AwsClient( new AmazonSecurityTokenServiceClient( new AnonymousAWSCredentials() ) ),
+			new AwsClient( new AmazonSecurityTokenServiceClient( new AnonymousAWSCredentials(), RegionEndpoint.USEast1 ) ),
 			consolePrompter,
 			messageWriter,
 			new AwsCredsCache(),
