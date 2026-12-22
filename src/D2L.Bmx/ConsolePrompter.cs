@@ -201,12 +201,12 @@ internal class ConsolePrompter : IConsolePrompter {
 			} else
 				// The backspace key is received as the DEL character in raw mode
 				if( ( key == '\b' || key == DEL ) && passwordBuilder.Length > 0 ) {
-					Console.Error.Write( "\b \b" );
-					passwordBuilder.Length--;
-				} else if( !char.IsControl( key ) ) {
-					Console.Error.Write( '*' );
-					passwordBuilder.Append( key );
-				}
+				Console.Error.Write( "\b \b" );
+				passwordBuilder.Length--;
+			} else if( !char.IsControl( key ) ) {
+				Console.Error.Write( '*' );
+				passwordBuilder.Append( key );
+			}
 		}
 	}
 }
