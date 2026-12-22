@@ -26,7 +26,8 @@ internal class AwsClient( IAmazonSecurityTokenService stsClient ) : IAwsClient {
 				SessionToken: authResp.Credentials.SessionToken,
 				AccessKeyId: authResp.Credentials.AccessKeyId,
 				SecretAccessKey: authResp.Credentials.SecretAccessKey,
-				Expiration: authResp.Credentials.Expiration.ToUniversalTime()
+				Expiration: ( authResp.Credentials.Expiration
+					?? throw new InvalidOperationException( "AWS did not return a credential expiration." ) ).ToUniversalTime()
 			);
 		} catch( AmazonSecurityTokenServiceException ex ) when
 			( ex.Message == "The requested DurationSeconds exceeds the MaxSessionDuration set for this role." ) {
